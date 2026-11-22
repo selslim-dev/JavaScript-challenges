@@ -15,18 +15,26 @@
 // 1. node js installed
 // 2. run this command in your terminal : npm install prompt-sync
 /////////////////////////
-const prompt = require("prompt-sync")({ sigint: true });
+const prompt1 = require("prompt-sync")({ sigint: true });
 
 const people = [];
 
-const numberBMIS = prompt("Enter the number of BMIs you want to calculate : ");
+const numberBMIS = prompt1("Enter the number of BMIs you want to calculate : ");
 const numberOfBMIS = Number(numberBMIS);
 
-for (let i = 0; i < numberOfBMIS; i++) {
+for (let i = 1; i < numberOfBMIS + 1; i++) {
   console.log(`\n---- Person ${i} ----`);
-  const name = prompt("Enter your name : ");
-  const weight = prompt("Enter your weight in kg (ex, 78) : ");
-  const height = prompt("Enter your height in meters (ex, 1.78): ");
+  const name = prompt1("Enter your name : ");
+  let weight = prompt1("Enter your weight in kg (ex, 78) : ");
+  if (weight <= 0) {
+    prompt1("please enter a valid weight (ex. 78) : (press enter)");
+    weight = prompt1("Enter your weight in kg (ex, 78) : ");
+  }
+  let height = prompt1("Enter your height in meters (ex, 1.78): ");
+  if (height <= 0 || height >= 3.0) {
+    prompt1("please enter a valid height (ex. 1.78) : (press enter)");
+    height = prompt1("Enter your weight in kg (ex, 78) : ");
+  }
   const bmi = weight / height ** 2;
   people.push({ name, bmi });
 }
